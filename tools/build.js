@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), { webcrypto: { subtle }, randomBytes } = require('crypto');
 const [, , what, from, to] = process.argv, code = process.env.CODE, ROUNDS = 1000000; if (!/^\d{4}$/.test(code || '') || !from || !to) { console.log('CODE=.... node tools/build.js open|lock <from> <to>'); process.exit(1); }
-const JS = ['book.js', 'awake.js', 'family.js', 'sheet.js', 'write.js', 'app.js'], TEXT = JS.concat('index.html', 'sw.js', 'manifest.webmanifest'), ART = ['cover-title.png', 'kitchen.png', 'mom.png', 'intro.png', 'leon.png'];
+const JS = ['book.js', 'kitchen.js', 'awake.js', 'family.js', 'sheet.js', 'write.js', 'app.js'], TEXT = JS.concat('index.html', 'sw.js', 'manifest.webmanifest'), ART = ['cover-title.png', 'kitchen.png', 'mom.png', 'intro.png', 'leon.png'];
 const key = async (salt, n) => subtle.importKey('raw', await subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: n }, await subtle.importKey('raw', Buffer.from(code), 'PBKDF2', false, ['deriveBits']), 256), 'AES-GCM', false, ['encrypt', 'decrypt']);
 // book.bin: 4 letters, the number of rounds, 16 bytes of salt, 12 bytes of iv, then the locked words. The salt stays the same, so phones that know the code never have to ask again
 const unlock = async f => { const b = fs.readFileSync(f), k = await key(b.subarray(8, 24), b.readUInt32BE(4)); return JSON.parse(Buffer.from(await subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(24, 36) }, k, b.subarray(36))).toString()); };

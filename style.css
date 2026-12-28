@@ -594,4 +594,37 @@ textarea{display:block;resize:none;overflow:hidden}
   .cv-art{bottom:14px;right:32%}.cv-title{width:min(44vw,78vh);margin:10px 0 8px}.cv-lotus{width:26vh}.cv-go{left:62%;bottom:26%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+/* part of a recipe, replacements, and where it was found */
+.src{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0 0 14px;padding:0 16px;border:1px solid rgba(142,36,48,.42);border-radius:23px;background:rgba(255,251,250,.9);color:var(--red);font:600 19px/1.2 Title,serif}
+.src svg{flex:none;width:20px;height:20px}.src span{margin:0 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill.sp{margin-left:9px}.pill.sp svg{width:21px;height:21px;margin-right:7px}.pill.sp.on{background:var(--red);color:#fff4f2;border-color:var(--red)}
+.splits{margin:8px 0 12px}
+.splits[hidden],.part-of[hidden],.sw-b[hidden]{display:none}
+.seg4{display:flex;border:1px solid rgba(142,36,48,.45);border-radius:21px;overflow:hidden;background:#fffafa}
+.seg4 button{flex:1;min-width:0;height:42px;color:var(--red);text-align:center;font:600 21px/1 Nums,Title,serif}
+.seg4 button+button{border-left:1px solid rgba(142,36,48,.25)}
+.seg4 [aria-pressed=true]{background:var(--red);color:#fff4f2}
+.byn{display:flex;justify-content:center;margin-top:10px;font-size:17.5px;color:var(--soft)}
+.byn label{display:flex;align-items:center;margin:0 8px;white-space:nowrap}
+.byn input{width:52px;height:40px;margin-left:7px;padding:0;border:0;border-bottom:1.5px solid rgba(142,36,48,.45);border-radius:0;background:none;color:var(--ink);text-align:center;font:600 20px/1 Nums,Title,serif;-webkit-appearance:none;appearance:none}
+.byn input::-webkit-input-placeholder{color:#d3bcbe}.byn input::placeholder{color:#d3bcbe;opacity:1}
+.part-of{margin:0 0 8px;text-align:center;font-size:16.5px;line-height:1.3}
+.part-of strong{font:600 19px/1.2 Title,serif;color:var(--red)}.part-of .link{padding:8px 10px}.part-of p{color:var(--soft);font-style:italic}
+.ings .tx .ins-of{display:block;font-size:.84em;line-height:1.25;color:var(--soft)}
+.swaps{margin:0 0 18px;background:rgba(255,251,250,.92)}
+.sw-t{display:flex;align-items:center;width:100%;min-height:52px;padding:6px 16px;text-align:left;color:var(--red);font:600 20px/1.15 Title,serif}
+.sw-t svg{flex:none;width:22px;height:22px}.sw-t span{flex:1;min-width:0;margin:0 11px}
+.sw-t[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}
+.sw-b{padding:0 16px 12px}
+.sw h3{margin:6px 0 0;font:italic 400 17px/1.3 Text,serif;color:var(--soft)}.sw+.sw h3{margin-top:12px;padding-top:12px;border-top:1px solid rgba(207,151,155,.4)}
+.sw button{display:flex;align-items:center;width:100%;min-height:44px;padding:5px 0;text-align:left;font-size:var(--fs);line-height:1.25}
+.sw .bx{flex:none;display:flex;align-items:center;justify-content:center;width:23px;height:23px;margin:0 12px 0 0;border:1.4px solid rgba(142,36,48,.6);border-radius:50%;background:#fff;color:#fff}
+.sw .bx svg{width:14px;height:14px;stroke-width:2.6;opacity:0}.sw [aria-pressed=true] .bx{background:var(--red);border-color:var(--red)}.sw [aria-pressed=true] .bx svg{opacity:1}
+.sw .tx{flex:1;min-width:0}.sw .tx b{font-weight:600;color:var(--red)}.sw .tx u{margin-left:8px;font-size:16px;font-style:italic;text-decoration:none;color:var(--soft);white-space:nowrap}
+.wl{display:block;margin:16px 0 18px}
+@media (max-width:359px){.byn label{margin:0 5px}.byn input{width:42px;margin-left:4px}}
+.wl span{display:block;margin:0 4px 6px;font:italic 400 18px/1.2 Text,serif;color:var(--soft)}
+.wl input{width:100%;height:50px;padding:0 15px;border:1px solid rgba(142,36,48,.35);border-radius:14px;background:#fff;color:var(--ink);font:400 18px/1.2 Text,serif;-webkit-appearance:none;appearance:none}
+.wl input::-webkit-input-placeholder{color:var(--soft);font-style:italic}.wl input::placeholder{color:var(--soft);opacity:1;font-style:italic}
+@media print{.src,.splits,.swaps,.part-of .link{display:none!important}}
 @media print{#bar,#tabs,#cover,.stay,.aid,.moves,.send,.acts,.state,#toast{display:none!important}#view{padding:0}}

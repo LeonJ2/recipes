@@ -25,7 +25,7 @@ function show(x) {
   };
   const h = x.p.text['index.html'], a = h.indexOf('<body>') + 6, z = h.indexOf('<script', a);
   document.removeEventListener('keydown', typed); document.body.innerHTML = h.slice(a, z).replace(/img\/cover-title\.png/g, art['cover-title.png']);
-  ['book.js', 'awake.js', 'family.js', 'sheet.js', 'write.js', 'app.js'].forEach(f => { const s = document.createElement('script'); s.textContent = x.p.text[f]; document.body.appendChild(s); });
+  ['book.js', 'kitchen.js', 'awake.js', 'family.js', 'sheet.js', 'write.js', 'app.js'].forEach(f => { const s = document.createElement('script'); s.textContent = x.p.text[f]; document.body.appendChild(s); });
 }
 
 /* ---------- asking for the code ---------- */
