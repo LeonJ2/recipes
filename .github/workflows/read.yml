@@ -1,0 +1,24 @@
+name: read
+on:
+  repository_dispatch:
+    types: [read]
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          LINK: ${{ github.event.client_payload.link }}
+          ID: ${{ github.event.client_payload.id }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          [[ "$ID" =~ ^[a-z0-9]{8,24}$ ]] || exit 1
+          curl -sfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" "https://api.github.com/repos/$REPO/contents/tools/read.js" -o read.js
+          mkdir out && node read.js out/post.json
+          cd out && git init -q -b "read-$ID" && git add post.json && git -c user.name=Recipes -c user.email=github-actions@users.noreply.github.com commit -qm read
+          git push -q "https://x-access-token:$GH_TOKEN@github.com/$REPO.git" "read-$ID"
+          sleep 60
+          git push -q "https://x-access-token:$GH_TOKEN@github.com/$REPO.git" ":read-$ID"
