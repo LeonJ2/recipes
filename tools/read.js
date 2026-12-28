@@ -9,9 +9,10 @@ const desc = t => { const x = /<meta property="og:description" content="([^"]*)"
 const under = t => { const x = /<div class="Caption">([\s\S]*?)<div class="CaptionComments">/.exec(t) || /<div class="Caption">([\s\S]*?)<\/div>/.exec(t); return x ? plain(x[1].replace(/<a class="CaptionUsername"[\s\S]*?<\/a>/, '')) : ''; };
 (async () => {
   let text = '';
-  if (m) for (let i = 0; i < 2 && !text; i++) {
+  if (m) for (let i = 0; i < 3 && !text; i++) {
+    if (i) await new Promise(ok => setTimeout(ok, 700));
     let kind = m[1], id = m[2]; if (kind === 'share') { const g = await get(url), n = /instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/.exec(g.at); if (!n) continue; kind = n[1]; id = n[2]; }
-    const root = 'https://www.instagram.com/' + (kind === 'reels' ? 'reel' : kind) + '/' + id + '/', [a, b] = await Promise.all([get(root), get(root + 'embed/captioned/')]), x = desc(a.t), y = under(b.t); text = y.length > x.length ? y : x;
+    const root = 'https://www.instagram.com/' + (kind === 'reels' ? 'reel' : kind) + '/' + id + '/', one = (u, f) => get(u).then(r => f(r.t) || Promise.reject(new Error('empty'))); text = await Promise.any([one(root, desc), one(root + 'embed/captioned/', under)]).catch(() => '');
   }
-  fs.writeFileSync(process.argv[2], JSON.stringify({ text: text.slice(0, 20000) })); console.log(text ? 'read' : 'nothing');
+  fs.writeFileSync(process.argv[2], JSON.stringify({ text: text.slice(0, 20000) })); console.log(text ? 'read' : 'nothing'); setTimeout(() => process.exit(0), 50);
 })();
