@@ -1,7 +1,7 @@
 // Keeps the whole book on the phone, so it opens at once and works with no signal.
 // Raise V with every upload: phones fetch the new version in the background and show it the next time the app is opened.
 // Raise M only when a picture or font changes.
-const V = 'recipes-5', M = 'recipes-art-1';
+const V = 'recipes-6', M = 'recipes-art-1';
 const APP = ['./', 'style.css', 'lock.js', 'book.bin', 'manifest.webmanifest'];
 const NOW = ['cover-lotus.png', 'leather.png', 'paper.png', 'lotus-red.png', 'rose-corner.png', 'peony.jpg'].map(f => 'img/' + f)
   .concat(['title', 'title-i', 'text', 'text-i', 'text-b', 'heb', 'nums', 'nums-i', 'title-x', 'title-i-x', 'text-x', 'text-i-x', 'text-b-x'].map(f => 'fonts/' + f + '.woff2'));
